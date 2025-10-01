@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://bot6t7il306fn"]
+
+[ext_resource type="Texture2D" uid="uid://bsr42abo45qaa" path="res://assets/sprites/boat/resource/p-sideBarrel.png" id="1_adeju"]
+
+[node name="Chair" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_adeju")
+offset = Vector2(-155.365, -135.69)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-3.36499, -7.69, -3.36499, -6.69, -4.36499, -6.69, -4.36499, -5.69, -5.36499, -5.69, -5.36499, -4.69, -6.36499, -4.69, -6.36499, -3.69, -7.36499, -3.69, -7.36499, -2.69, -8.36499, -2.69, -8.36499, 4.31, -7.36499, 4.31, -7.36499, 5.31, -6.36499, 5.31, -6.36499, 6.31, -5.36499, 6.31, -5.36499, 7.31, -4.36499, 7.31, -4.36499, 8.31, -3.36499, 8.31, -3.36499, 9.31, 3.63501, 9.31, 3.63501, 8.31, 4.63501, 8.31, 4.63501, 7.31, 5.63501, 7.31, 5.63501, 6.31, 6.63501, 6.31, 6.63501, 5.31, 7.63501, 5.31, 7.63501, 4.31, 8.63501, 4.31, 8.63501, -2.69, 7.63501, -2.69, 7.63501, -3.69, 6.63501, -3.69, 6.63501, -4.69, 5.63501, -4.69, 5.63501, -5.69, 4.63501, -5.69, 4.63501, -6.69, 3.63501, -6.69, 3.63501, -7.69)

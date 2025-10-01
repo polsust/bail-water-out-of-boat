@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://xas58ik5tq24"]
+
+[ext_resource type="Texture2D" uid="uid://1w3xry6o043r" path="res://assets/sprites/boat/resource/p-barrel.png" id="1_gpoii"]
+
+[node name="Chair" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_gpoii")
+offset = Vector2(-133.58, -135.69)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-5.58002, -9.69, -5.58002, -8.69, -6.58002, -8.69, -6.58002, -7.69, -7.58002, -7.69, -7.58002, -4.69, -8.58002, -4.69, -8.58002, 4.31, -7.58002, 4.31, -7.58002, 7.31, -6.58002, 7.31, -6.58002, 8.31, -5.58002, 8.31, -5.58002, 9.31, 5.41998, 9.31, 5.41998, 8.31, 6.41998, 8.31, 6.41998, 7.31, 7.41998, 7.31, 7.41998, 4.31, 8.41998, 4.31, 8.41998, -4.69, 7.41998, -4.69, 7.41998, -7.69, 6.41998, -7.69, 6.41998, -8.69, 5.41998, -8.69, 5.41998, -9.69)

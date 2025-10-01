@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://cniqbhpnvtqqf"]
+
+[ext_resource type="Script" uid="uid://cwpji7h825xr5" path="res://scripts/liquidParticle.gd" id="1_3jkq4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eouah"]
+radius = 29.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r866n"]
+radius = 7.0
+
+[node name="LiquidParticle" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_3jkq4")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_eouah")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_r866n")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bofdn2mqmij6k"]
+
+[ext_resource type="Texture2D" uid="uid://dba73txsiqqm7" path="res://assets/sprites/boat/resource/p-Lantern.png" id="1_4lh7r"]
+
+[sub_resource type="Gradient" id="Gradient_h8083"]
+offsets = PackedFloat32Array(0, 0.692308)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8ympe"]
+gradient = SubResource("Gradient_h8083")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Lantern" type="PointLight2D"]
+color = Color(0.870588, 0.619608, 0.254902, 1)
+texture = SubResource("GradientTexture2D_8ympe")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4lh7r")
+offset = Vector2(-9.51, -59.995)

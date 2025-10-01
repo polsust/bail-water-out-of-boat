@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://diipieca2vscm"]
+
+[ext_resource type="Texture2D" uid="uid://cchrs82c275ow" path="res://assets/sprites/boat/resource/p-wallLantern.png" id="1_o8nt6"]
+
+[sub_resource type="Gradient" id="Gradient_h8083"]
+offsets = PackedFloat32Array(0, 0.692308)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8ympe"]
+gradient = SubResource("Gradient_h8083")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Lantern" type="PointLight2D"]
+texture = SubResource("GradientTexture2D_8ympe")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_o8nt6")
+offset = Vector2(121.545, -30.81)

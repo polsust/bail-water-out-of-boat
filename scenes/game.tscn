@@ -1,0 +1,126 @@
+[gd_scene load_steps=8 format=3 uid="uid://w464w65xmwn2"]
+
+[ext_resource type="PackedScene" uid="uid://cor8igwxetpgn" path="res://addons/dynamic_water_2d/water.tscn" id="1_1lhml"]
+[ext_resource type="PackedScene" uid="uid://br47kj6nrdqgu" path="res://scenes/boat.tscn" id="1_4mhoj"]
+[ext_resource type="PackedScene" uid="uid://d1ivqfuh2dd86" path="res://scenes/player.tscn" id="2_7srp2"]
+[ext_resource type="PackedScene" uid="uid://b2363fdva5omr" path="res://scenes/liquid_body.tscn" id="3_vqo8f"]
+[ext_resource type="PackedScene" uid="uid://cua82veb65ha6" path="res://scenes/rain.tscn" id="5_vrpt0"]
+[ext_resource type="Script" uid="uid://dprevs1ma8cdf" path="res://scripts/game_manager.gd" id="6_dm5ws"]
+[ext_resource type="FontFile" uid="uid://83u7rhw5pyc4" path="res://assets/fonts/PixelOperator8.ttf" id="7_t35ke"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Water" parent="." node_paths=PackedStringArray("top_left_marker", "bottom_right_marker") instance=ExtResource("1_1lhml")]
+visible = false
+z_index = -2
+position = Vector2(-11, 192)
+top_left_marker = NodePath("Node2D")
+bottom_right_marker = NodePath("Node2D2")
+surface_thickness = 0.0
+water_color = Color(0.0352941, 0.101961, 0.188235, 0.92549)
+wave_height = 0.0
+wave_speed = 0.0
+
+[node name="Node2D" type="Node2D" parent="Water"]
+position = Vector2(-1290, 0)
+
+[node name="Node2D2" type="Node2D" parent="Water"]
+position = Vector2(2013, 2000)
+
+[node name="Boat" parent="." instance=ExtResource("1_4mhoj")]
+position = Vector2(-19, 86)
+freeze = true
+
+[node name="InitalText" type="RichTextLabel" parent="Boat"]
+modulate = Color(0.0692749, 0.0700355, 0.078125, 1)
+light_mask = 4
+visibility_layer = 4
+z_index = 1785
+texture_filter = 1
+offset_left = 72.0
+offset_top = -64.0
+offset_right = 226.0
+offset_bottom = -40.0
+theme_override_fonts/normal_font = ExtResource("7_t35ke")
+theme_override_font_sizes/normal_font_size = 8
+text = "Quickly ! I have to bail out the water before the boat sinks"
+fit_content = true
+
+[node name="FirstTextTimeout" type="Timer" parent="Boat/InitalText"]
+wait_time = 30.0
+one_shot = true
+autostart = true
+
+[node name="InitalTextBot" type="RichTextLabel" parent="Boat"]
+modulate = Color(0.819458, 0.601562, 1, 1)
+light_mask = 5
+visibility_layer = 133
+z_index = 1785
+texture_filter = 1
+offset_left = -83.0
+offset_top = 152.0
+offset_right = 112.0
+offset_bottom = 176.0
+theme_override_fonts/normal_font = ExtResource("7_t35ke")
+theme_override_font_sizes/normal_font_size = 8
+text = "While swimming -LEFT CLICK- to draw water, then go to the deck and -LEFT CLICK- again
+"
+fit_content = true
+
+[node name="Player" parent="." instance=ExtResource("2_7srp2")]
+position = Vector2(-29, 166)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(-1, 1)
+zoom = Vector2(3.07, 3.07)
+position_smoothing_enabled = true
+
+[node name="LiquidBody" parent="." instance=ExtResource("3_vqo8f")]
+position = Vector2(-5, -236)
+
+[node name="Rain" parent="." instance=ExtResource("5_vrpt0")]
+visible = false
+position = Vector2(-20, -290)
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("6_dm5ws")
+
+[node name="WinTimer" type="Timer" parent="GameManager"]
+wait_time = 120.0
+one_shot = true
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="GameManager"]
+
+[node name="LostText" type="RichTextLabel" parent="GameManager/CanvasLayer"]
+visible = false
+z_index = 1785
+offset_left = 237.0
+offset_top = 258.0
+offset_right = 1039.0
+offset_bottom = 363.0
+theme_override_fonts/normal_font = ExtResource("7_t35ke")
+theme_override_font_sizes/normal_font_size = 34
+text = "The ship has sunk...
+
+- Press Space to restart -"
+fit_content = true
+
+[node name="WonText" type="RichTextLabel" parent="GameManager/CanvasLayer"]
+visible = false
+z_index = 1785
+offset_left = 195.0
+offset_top = 244.0
+offset_right = 997.0
+offset_bottom = 419.0
+theme_override_fonts/normal_font = ExtResource("7_t35ke")
+theme_override_font_sizes/normal_font_size = 34
+text = "The storm has passed...
+
+The boat remains afloat."
+fit_content = true
+
+[connection signal="character_body_deck_update" from="Boat" to="Player" method="_deck_state_update"]
+[connection signal="character_body_water_update" from="Boat" to="Player" method="_water_state_update"]
+[connection signal="timeout" from="Boat/InitalText/FirstTextTimeout" to="GameManager" method="_on_first_text_timeout_timeout"]
+[connection signal="water_collected" from="Player" to="Boat" method="_on_water_collected"]

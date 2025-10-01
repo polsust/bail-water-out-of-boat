@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dx21dug4na0ow"]
+
+[ext_resource type="AudioStream" uid="uid://cpmoo2bmdlwim" path="res://assets/audio/stormAmbient.mp3" id="1_f58vl"]
+
+[node name="Music" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_f58vl")
+volume_db = -3.0
+pitch_scale = 0.5
+autoplay = true
+bus = &"Music"

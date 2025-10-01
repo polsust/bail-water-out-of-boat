@@ -1,0 +1,152 @@
+[gd_scene load_steps=19 format=3 uid="uid://d1ivqfuh2dd86"]
+
+[ext_resource type="Texture2D" uid="uid://bv85cs03wkv10" path="res://assets/sprites/player.png" id="1_edq7j"]
+[ext_resource type="Script" uid="uid://c50cqkk84fg3b" path="res://scripts/player.gd" id="1_i0jko"]
+[ext_resource type="AudioStream" uid="uid://oy6lm2wueeq8" path="res://assets/audio/getWater.mp3" id="3_qldw5"]
+[ext_resource type="AudioStream" uid="uid://dlohrq81dt2nu" path="res://assets/audio/throwWater.mp3" id="4_rb4r3"]
+[ext_resource type="Texture2D" uid="uid://df65rb8bntv67" path="res://assets/sprites/waterBucket.png" id="5_37xx2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brdq5"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwrrh"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66vox"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(48, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ty4cn"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(72, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdl07"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(96, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ymy2"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(96, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jga4c"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(120, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lf7d"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(144, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef5pu"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(168, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ll2h"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(120, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_751k2"]
+atlas = ExtResource("1_edq7j")
+region = Rect2(96, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kusw1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brdq5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwrrh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66vox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ty4cn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdl07")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ymy2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jga4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lf7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ef5pu")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ll2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_751k2")
+}],
+"loop": false,
+"name": &"water",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_adl83"]
+radius = 4.0
+height = 16.0
+
+[node name="Player" type="CharacterBody2D"]
+floor_stop_on_slope = false
+script = ExtResource("1_i0jko")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_kusw1")
+animation = &"water"
+flip_h = true
+
+[node name="WaterBucket" type="Sprite2D" parent="AnimatedSprite2D"]
+position = Vector2(0, 6)
+texture = ExtResource("5_37xx2")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_adl83")
+
+[node name="JumpCooldownTimer" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[node name="CoyoteTimeTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="GetWaterPlayer" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -3)
+stream = ExtResource("3_qldw5")
+volume_db = -10.0
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="ThrowWaterPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_rb4r3")
+volume_db = -10.0
+pitch_scale = 0.72
+bus = &"SFX"
+
+[connection signal="timeout" from="JumpCooldownTimer" to="." method="_on_jump_cooldown_timer_timeout"]
+[connection signal="timeout" from="CoyoteTimeTimer" to="." method="_on_coyote_time_timer_timeout"]

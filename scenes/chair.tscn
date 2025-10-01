@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://piejn567sec2"]
+
+[ext_resource type="Texture2D" uid="uid://4um68pt4j0j7" path="res://assets/sprites/boat/resource/p-chair.png" id="1_6pwpc"]
+
+[node name="Chair" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_6pwpc")
+offset = Vector2(151.34, -106.23)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-3.66, -10.23, -3.66, -9.23001, -4.66, -9.23001, -4.66, 0.769989, -3.66, 0.769989, -3.66, 2.76999, -4.66, 2.76999, -4.66, 5.76999, -1.66, 5.76999, -1.66, 2.76999, -0.660004, 2.76999, -0.660004, 1.76999, 0.339996, 1.76999, 0.339996, 2.76999, 1.34, 2.76999, 1.34, 5.76999, 4.34, 5.76999, 4.34, 2.76999, 3.34, 2.76999, 3.34, 0.769989, 4.34, 0.769989, 4.34, -0.230011, 3.34, -0.230011, 3.34, -1.23001, -1.66, -1.23001, -1.66, -9.23001, -2.66, -9.23001, -2.66, -10.23)

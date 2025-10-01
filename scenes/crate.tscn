@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3ee8pk02sggh"]
+
+[ext_resource type="Texture2D" uid="uid://b4y0soi86rprt" path="res://assets/sprites/boat/resource/p-crate.png" id="1_rkcwl"]
+
+[node name="Chair" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_rkcwl")
+offset = Vector2(-69.945, -105.965)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-3.94501, -5.965, -3.94501, -4.965, -4.94501, -4.965, -4.94501, -3.965, -5.94501, -3.965, -5.94501, 4.035, -4.94501, 4.035, -4.94501, 5.035, -3.94501, 5.035, -3.94501, 6.035, 4.05499, 6.035, 4.05499, 5.035, 5.05499, 5.035, 5.05499, 4.035, 6.05499, 4.035, 6.05499, -3.965, 5.05499, -3.965, 5.05499, -4.965, 4.05499, -4.965, 4.05499, -5.965)
